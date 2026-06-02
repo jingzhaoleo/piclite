@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('lang')==='en')document.documentElement.classList.add('lang-en');}catch(e){}</script>
+  <title>关于轻图 PicLite</title>
+  <meta name="description" content="轻图 PicLite 是一个免费、注重隐私的在线图片工具集，所有处理都在浏览器本地完成。" />
+  <link rel="canonical" href="https://piclite.pages.dev/about.html" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="logo">轻</span>轻图 PicLite</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <nav class="nav">
+        <a href="tools/image-compressor.html"><span data-lang="zh">图片压缩</span><span data-lang="en">Compress</span></a>
+        <a href="blog/index.html"><span data-lang="zh">教程</span><span data-lang="en">Guides</span></a>
+        <a href="support.html"><span data-lang="zh">支持我们</span><span data-lang="en">Support</span></a>
+        <a href="about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a>
+        <button class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- 中文 -->
+      <article class="prose" data-lang="zh">
+        <h1>关于轻图 PicLite</h1>
+        <p>轻图 PicLite 是一个免费、注重隐私的在线图片工具集。我们相信简单的工具应该好用、快速，并且尊重你的隐私。</p>
+        <h2>我们的原则</h2>
+        <ul>
+          <li><strong>本地处理</strong>：所有压缩与转换都在你的浏览器内完成，图片不会上传到服务器。</li>
+          <li><strong>免费可用</strong>：核心功能永久免费，没有强制注册。</li>
+          <li><strong>简单专注</strong>：把一件事做好——帮你更快、更小、更清晰地处理图片。</li>
+        </ul>
+        <h2>如何支持我们</h2>
+        <p>你可以在<a href="support.html">支持我们</a>页面请我们喝杯咖啡，或获取进阶资源包。这些支持帮助我们持续维护免费工具。</p>
+        <h2>联系方式</h2>
+        <p>建议与反馈：<span id="contact-slot">（站长可在此填写邮箱）</span></p>
+      </article>
+
+      <!-- 英文 -->
+      <article class="prose" data-lang="en">
+        <h1>About PicLite</h1>
+        <p>PicLite is a free, privacy-first set of online image tools. We believe simple tools should be fast, pleasant to use, and respectful of your privacy.</p>
+        <h2>Our principles</h2>
+        <ul>
+          <li><strong>Local processing</strong>: all compression and conversion happen in your browser; images are never uploaded.</li>
+          <li><strong>Free to use</strong>: core features are free forever, with no forced sign-up.</li>
+          <li><strong>Simple &amp; focused</strong>: do one thing well — help you make images smaller, faster and sharper.</li>
+        </ul>
+        <h2>How to support us</h2>
+        <p>You can buy us a coffee or get the advanced bundle on the <a href="support.html">Support</a> page. It helps us keep the free tools running.</p>
+        <h2>Contact</h2>
+        <p>Suggestions &amp; feedback: <span>(owner can add an email here)</span></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span data-year></span> 轻图 PicLite</div>
+      <div class="links">
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私</span><span data-lang="en">Privacy</span></a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  window.PAGE_META = {
+    zh: { title: "关于轻图 PicLite", desc: "轻图 PicLite 是一个免费、注重隐私的在线图片工具集，所有处理都在浏览器本地完成。" },
+    en: { title: "About PicLite", desc: "PicLite is a free, privacy-first set of online image tools — all processing happens locally in your browser." }
+  };
+  </script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/common.js"></script>
+</body>
+</html>

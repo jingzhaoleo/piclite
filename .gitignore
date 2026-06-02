@@ -1,0 +1,9 @@
+# 依赖与构建产物（本项目零依赖，通常无需）
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+
+# 不要把私密文件提交上去
+config.local.js
+*.local

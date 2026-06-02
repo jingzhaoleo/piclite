@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>网页图片优化完全指南 + 模板包 | 轻图 PicLite</title>
+<style>
+  :root { --accent:#2f6df6; --accent-dark:#1f54cc; --soft:#eaf1ff; --border:#e2e6ec; --text:#1a1d21; --soft-text:#5a6169; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--text); line-height:1.75; margin:0; background:#f4f6f9; }
+  .page { max-width:780px; margin:0 auto; background:#fff; padding:56px 64px; }
+  h1 { font-size:34px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:24px; margin:40px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--soft); color:var(--accent-dark); }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  code, pre { font-family:"SFMono-Regular",Consolas,"Courier New",monospace; }
+  code { background:#f0f2f5; padding:2px 6px; border-radius:4px; font-size:14px; }
+  pre { background:#0f1730; color:#e6ecff; padding:16px 18px; border-radius:10px; overflow:auto; font-size:13.5px; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:14.5px; }
+  th, td { border:1px solid var(--border); padding:9px 12px; text-align:left; }
+  th { background:var(--soft); }
+  .lead { font-size:18px; color:var(--soft-text); }
+  .tag { display:inline-block; background:var(--soft); color:var(--accent-dark); border-radius:999px; padding:4px 14px; font-size:13px; font-weight:600; }
+  .callout { background:var(--soft); border-left:4px solid var(--accent); border-radius:8px; padding:14px 18px; margin:18px 0; }
+  .check { list-style:none; padding-left:0; }
+  .check li { padding:6px 0 6px 30px; position:relative; }
+  .check li:before { content:"☐"; position:absolute; left:0; font-size:18px; color:var(--accent); }
+  .cover { text-align:center; padding:40px 0 20px; }
+  .toc { background:#fafbfc; border:1px solid var(--border); border-radius:10px; padding:20px 26px; }
+  .toc ol { margin:0; }
+  hr { border:0; border-top:1px solid var(--border); margin:40px 0; }
+  .footer { color:var(--soft-text); font-size:13px; text-align:center; margin-top:40px; }
+  @media print {
+    body { background:#fff; }
+    .page { max-width:none; padding:0 12mm; }
+    h2 { page-break-after:avoid; }
+    pre, table, .callout { page-break-inside:avoid; }
+    .no-print { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <span class="tag">PicLite 实战指南</span>
+    <h1 style="font-size:42px;margin-top:18px">网页图片优化完全指南</h1>
+    <p class="lead">压缩 · 格式 · 尺寸 · 响应式 · 懒加载 · SEO 全流程</p>
+  </div>
+
+  <div class="callout no-print">
+    <strong>如何生成 PDF：</strong>在浏览器中打开本文件，按 <code>Ctrl/Cmd + P</code>，目标选择"另存为 PDF"，即可得到可销售/分发的 PDF 版本。
+  </div>
+
+  <div class="toc">
+    <strong>目录</strong>
+    <ol>
+      <li>为什么图片优化如此重要</li>
+      <li>压缩：在体积和画质之间找平衡</li>
+      <li>格式选择：JPEG / PNG / WebP / AVIF</li>
+      <li>尺寸：不要让浏览器缩放大图</li>
+      <li>响应式图片：srcset 与 sizes</li>
+      <li>懒加载与加载优先级</li>
+      <li>图片 SEO：让搜索引擎读懂你的图</li>
+      <li>常用尺寸速查表</li>
+      <li>可复用代码模板</li>
+      <li>上线前检查清单</li>
+    </ol>
+  </div>
+
+  <h2>1. 为什么图片优化如此重要</h2>
+  <p>在大多数网站中，图片占了页面总体积的 50% 以上。图片没优化好，会直接拖慢加载速度，而加载速度又直接影响三件事：</p>
+  <ul>
+    <li><strong>用户留存</strong>：页面每多加载 1 秒，跳出率显著上升。</li>
+    <li><strong>SEO 排名</strong>：Core Web Vitals（尤其 LCP 最大内容绘制）是 Google 的排名信号，而首屏大图往往就是 LCP 元素。</li>
+    <li><strong>转化与成本</strong>：更快的页面带来更高转化；更小的图片也降低带宽与 CDN 费用。</li>
+  </ul>
+  <div class="callout">核心目标：在"肉眼几乎看不出差别"的前提下，把图片体积压到最小。</div>
+
+  <h2>2. 压缩：在体积和画质之间找平衡</h2>
+  <h3>有损 vs 无损</h3>
+  <p><strong>有损压缩</strong>（JPEG、WebP 有损）通过丢弃人眼不敏感的细节大幅减小体积，适合照片。<strong>无损压缩</strong>（PNG、WebP 无损）不丢信息，适合图标、线条、文字截图。</p>
+  <h3>质量参数怎么定</h3>
+  <table>
+    <tr><th>质量</th><th>体积</th><th>适用</th></tr>
+    <tr><td>90-100</td><td>大</td><td>需要极高保真（很少必要）</td></tr>
+    <tr><td>70-85</td><td>中</td><td>大多数网页照片的甜点区间</td></tr>
+    <tr><td>50-65</td><td>小</td><td>缩略图、背景图</td></tr>
+  </table>
+  <div class="callout">实操建议：照片从 <strong>质量 75</strong> 起步，肉眼对比原图，能接受就继续往下调。用<a href="../tools/image-compressor.html">轻图压缩工具</a>可以实时看到体积变化。</div>
+  <h3>"压缩到指定大小"的场景</h3>
+  <p>上传到有体积限制的平台（如 ≤100KB 的报名系统）时，用"指定目标大小"模式，让工具自动迭代质量逼近上限，比手动试更快。</p>
+
+  <h2>3. 格式选择：JPEG / PNG / WebP / AVIF</h2>
+  <table>
+    <tr><th>格式</th><th>透明</th><th>压缩</th><th>体积</th><th>最适合</th></tr>
+    <tr><td>JPEG</td><td>否</td><td>有损</td><td>小</td><td>照片、人像</td></tr>
+    <tr><td>PNG</td><td>是</td><td>无损</td><td>大</td><td>图标、截图、透明图</td></tr>
+    <tr><td>WebP</td><td>是</td><td>有损/无损</td><td>更小</td><td>网页通用首选</td></tr>
+    <tr><td>AVIF</td><td>是</td><td>有损/无损</td><td>最小</td><td>追求极致体积，兼容性略低</td></tr>
+  </table>
+  <p>实践经验：网页优先 <strong>WebP</strong>，兼顾体积与兼容性；对老环境保留 JPEG 兜底（见模板中的 <code>&lt;picture&gt;</code> 写法）。</p>
+
+  <h2>4. 尺寸：不要让浏览器缩放大图</h2>
+  <p>常见错误：上传一张 4000×3000 的原图，却用 CSS 显示成 400px 宽。浏览器仍要下载完整大图，浪费巨大。</p>
+  <ul>
+    <li>按图片<strong>实际显示尺寸</strong>导出，最多预留 2 倍用于高分屏（Retina）。</li>
+    <li>内容缩略图一般不超过 800px 宽；全宽 banner 一般 1600~1920px 足矣。</li>
+  </ul>
+
+  <h2>5. 响应式图片：srcset 与 sizes</h2>
+  <p>让浏览器根据屏幕宽度和分辨率自动挑选合适尺寸，小屏不下载大图。</p>
+  <pre><code>&lt;img
+  src="photo-800.jpg"
+  srcset="photo-400.jpg 400w,
+          photo-800.jpg 800w,
+          photo-1600.jpg 1600w"
+  sizes="(max-width: 600px) 100vw, 800px"
+  alt="海边日落的风景照片"
+  width="800" height="533"
+  loading="lazy" /&gt;</code></pre>
+  <p>务必写上 <code>width</code> 和 <code>height</code>（或 aspect-ratio），避免加载时页面跳动（CLS）。</p>
+
+  <h2>6. 懒加载与加载优先级</h2>
+  <ul>
+    <li>首屏以下的图片加 <code>loading="lazy"</code>，进入视口才加载。</li>
+    <li><strong>首屏主图（LCP 元素）不要懒加载</strong>，反而应提升优先级：<code>fetchpriority="high"</code>。</li>
+    <li>用 <code>decoding="async"</code> 避免解码阻塞渲染。</li>
+  </ul>
+
+  <h2>7. 图片 SEO：让搜索引擎读懂你的图</h2>
+  <ul>
+    <li><strong>alt 文本</strong>：描述图片内容，自然包含关键词，别堆砌。</li>
+    <li><strong>文件名</strong>：用有意义的英文/拼音，如 <code>red-running-shoes.webp</code>，而非 <code>IMG_2034.jpg</code>。</li>
+    <li><strong>图片站点地图</strong>：重要图片可加入 sitemap，帮助收录。</li>
+    <li><strong>结构化数据</strong>：产品、文章配图加上 schema.org 标记。</li>
+  </ul>
+
+  <h2>8. 常用尺寸速查表</h2>
+  <table>
+    <tr><th>用途</th><th>推荐尺寸（px）</th><th>格式</th></tr>
+    <tr><td>网页全宽 Banner</td><td>1600~1920 宽</td><td>WebP/JPEG</td></tr>
+    <tr><td>博客正文配图</td><td>800~1200 宽</td><td>WebP/JPEG</td></tr>
+    <tr><td>商品主图</td><td>1000×1000</td><td>WebP/JPEG</td></tr>
+    <tr><td>缩略图</td><td>300~400 宽</td><td>WebP</td></tr>
+    <tr><td>微信公众号头图</td><td>900×383</td><td>JPEG</td></tr>
+    <tr><td>社交分享 (OG)</td><td>1200×630</td><td>JPEG/PNG</td></tr>
+    <tr><td>网站图标 favicon</td><td>32×32 / SVG</td><td>SVG/PNG</td></tr>
+  </table>
+
+  <h2>9. 可复用代码模板</h2>
+  <h3>WebP 优先，JPEG 兜底</h3>
+  <pre><code>&lt;picture&gt;
+  &lt;source srcset="hero.webp" type="image/webp"&gt;
+  &lt;img src="hero.jpg" alt="产品主图"
+       width="1200" height="800"
+       fetchpriority="high" decoding="async"&gt;
+&lt;/picture&gt;</code></pre>
+  <h3>响应式背景图（CSS）</h3>
+  <pre><code>.hero {
+  background-image: image-set(
+    url("bg.webp") type("image/webp"),
+    url("bg.jpg")  type("image/jpeg")
+  );
+  background-size: cover;
+}</code></pre>
+  <h3>防止布局跳动</h3>
+  <pre><code>img { height: auto; max-width: 100%; }
+.thumb { aspect-ratio: 4 / 3; object-fit: cover; }</code></pre>
+
+  <h2>10. 上线前检查清单</h2>
+  <ul class="check">
+    <li>所有图片已压缩，质量 ≈ 75 或视觉无损</li>
+    <li>网页图片尽量提供 WebP（必要时 JPEG 兜底）</li>
+    <li>图片实际像素 ≈ 显示尺寸 ×（1~2）</li>
+    <li>使用 srcset/sizes 适配不同屏幕</li>
+    <li>首屏以下图片 loading="lazy"</li>
+    <li>首屏主图 fetchpriority="high"，未懒加载</li>
+    <li>每张 img 都写了 width/height</li>
+    <li>alt 文本描述准确、含关键词</li>
+    <li>文件名语义化（非 IMG_xxxx）</li>
+    <li>用 PageSpeed Insights 复测 LCP/CLS</li>
+  </ul>
+
+  <hr/>
+  <p class="footer">© <span id="y"></span> 轻图 PicLite · 网页图片优化完全指南。配套免费工具：piclite 图片压缩。<br/>本指南可供个人学习与团队内部使用。</p>
+</div>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

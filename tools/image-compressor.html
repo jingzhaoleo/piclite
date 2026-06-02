@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('lang')==='en')document.documentElement.classList.add('lang-en');}catch(e){}</script>
+  <title>图片压缩工具 - 批量压缩、压缩到指定KB、格式转换 | 轻图 PicLite</title>
+  <meta name="description" content="免费在线图片压缩工具：批量压缩 JPG/PNG/WebP，可压缩到指定大小（100KB/200KB/500KB），支持画质调节、尺寸缩放与格式转换。100% 本地处理，图片不上传。" />
+  <meta name="keywords" content="图片压缩,图片压缩到100kb,照片压缩到200kb,批量压缩图片,在线压缩图片,image compressor,compress to 100kb,convert webp" />
+  <link rel="canonical" href="https://piclite.pages.dev/tools/image-compressor.html" />
+  <meta property="og:title" content="图片压缩工具 - 批量压缩、压缩到指定KB | 轻图" />
+  <meta property="og:description" content="批量压缩图片、压缩到指定 KB、格式转换，100% 本地处理。" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "轻图图片压缩工具",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "featureList": ["批量压缩", "压缩到指定大小", "画质调节", "尺寸缩放", "格式转换", "本地处理不上传"]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html"><span class="logo">轻</span>轻图 PicLite</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <nav class="nav">
+        <a href="image-compressor.html"><span data-lang="zh">图片压缩</span><span data-lang="en">Compress</span></a>
+        <a href="../blog/index.html"><span data-lang="zh">教程</span><span data-lang="en">Guides</span></a>
+        <a href="../support.html"><span data-lang="zh">支持我们</span><span data-lang="en">Support</span></a>
+        <a href="../about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a>
+        <button class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tool-wrap">
+    <div class="container">
+      <h1 style="font-size:30px;margin:0 0 6px"><span data-lang="zh">图片压缩工具</span><span data-lang="en">Image Compressor</span></h1>
+      <p class="sub" style="color:var(--text-soft);margin:0 0 22px">
+        <span data-lang="zh">批量压缩、压缩到指定大小、格式转换。图片只在你的浏览器本地处理，<strong>不会上传</strong>。</span>
+        <span data-lang="en">Batch compress, shrink to a target size, convert formats. Images are processed locally in your browser and <strong>never uploaded</strong>.</span>
+      </p>
+
+      <div id="dropzone" class="dropzone">
+        <div class="dz-icon">📂</div>
+        <h3><span data-lang="zh">点击或拖拽图片到这里</span><span data-lang="en">Click or drag images here</span></h3>
+        <p><span data-lang="zh">支持 JPG / PNG / WebP，可一次选择多张</span><span data-lang="en">JPG / PNG / WebP, multiple files at once</span></p>
+        <input id="file-input" type="file" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label><span data-lang="zh">压缩模式</span><span data-lang="en">Mode</span></label>
+          <div class="radio-row">
+            <label class="active"><input type="radio" name="mode" value="quality" checked /> <span data-lang="zh">按画质</span><span data-lang="en">Quality</span></label>
+            <label><input type="radio" name="mode" value="target" /> <span data-lang="zh">指定大小</span><span data-lang="en">Target size</span></label>
+          </div>
+          <div class="hint"><span data-lang="zh">"指定大小"会自动迭代逼近你设定的 KB。</span><span data-lang="en">"Target size" iterates toward your KB limit.</span></div>
+        </div>
+
+        <div class="field" id="quality-field">
+          <label><span data-lang="zh">画质</span><span data-lang="en">Quality</span> <span id="quality-val">75</span>%</label>
+          <input id="quality" type="range" min="10" max="100" value="75" />
+          <div class="hint"><span data-lang="zh">数值越低，文件越小、画质越低。</span><span data-lang="en">Lower value = smaller file, lower quality.</span></div>
+        </div>
+
+        <div class="field" id="target-field" style="display:none">
+          <label><span data-lang="zh">目标大小</span><span data-lang="en">Target size</span></label>
+          <div style="display:flex;gap:8px">
+            <input id="target-size" type="number" min="1" value="100" />
+            <select id="target-unit" style="width:90px">
+              <option value="KB" selected>KB</option>
+              <option value="MB">MB</option>
+            </select>
+          </div>
+          <div class="hint"><span data-lang="zh">常见：考试报名照常要求 ≤ 100KB / 200KB。</span><span data-lang="en">Common: exam/ID photos often require ≤ 100KB / 200KB.</span></div>
+        </div>
+
+        <div class="field" id="resize-field">
+          <label><span data-lang="zh">最大尺寸（最长边，像素）</span><span data-lang="en">Max size (longest edge, px)</span></label>
+          <input id="max-dim" type="number" min="0" data-ph-zh="不限制" data-ph-en="No limit" placeholder="不限制" />
+          <div class="hint"><span data-lang="zh">留空＝不缩放。例如填 1920 限制为 1080p 级别。</span><span data-lang="en">Empty = no scaling. e.g. 1920 limits to ~1080p.</span></div>
+        </div>
+
+        <div class="field">
+          <label><span data-lang="zh">输出格式</span><span data-lang="en">Output format</span></label>
+          <select id="format">
+            <option value="keep" selected data-i18n-zh="保持原格式" data-i18n-en="Keep original">保持原格式</option>
+            <option value="image/jpeg" data-i18n-zh="JPEG（体积小，无透明）" data-i18n-en="JPEG (small, no transparency)">JPEG（体积小，无透明）</option>
+            <option value="image/webp" data-i18n-zh="WebP（更小，推荐）" data-i18n-en="WebP (smaller, recommended)">WebP（更小，推荐）</option>
+            <option value="image/png" data-i18n-zh="PNG（无损，支持透明）" data-i18n-en="PNG (lossless, transparency)">PNG（无损，支持透明）</option>
+          </select>
+          <div class="hint"><span data-lang="zh">WebP 通常比 JPEG 再小 25%~35%。</span><span data-lang="en">WebP is usually 25%–35% smaller than JPEG.</span></div>
+        </div>
+      </div>
+
+      <div id="toolbar" class="toolbar" style="display:none">
+        <span id="total-stat" class="stat"></span>
+        <span class="spacer"></span>
+        <button id="download-all" class="btn" disabled><span data-lang="zh">下载全部</span><span data-lang="en">Download all</span></button>
+        <button id="clear-all" class="btn secondary"><span data-lang="zh">清空</span><span data-lang="en">Clear</span></button>
+      </div>
+
+      <div id="results" class="results"></div>
+
+      <div id="affiliate-slot"></div>
+
+      <div class="cta-box" style="margin-top:40px">
+        <h3><span data-lang="zh">需要更专业的图片优化？</span><span data-lang="en">Want pro-level image optimization?</span></h3>
+        <p><span data-lang="zh">《网页图片优化完全指南 + 模板包》帮你系统提升加载速度、SEO 与转化。</span><span data-lang="en">"The Complete Web Image Optimization Guide + Templates" helps you boost speed, SEO and conversions.</span></p>
+        <a class="btn" data-product-link href="../support.html"><span data-lang="zh">了解资源包 →</span><span data-lang="en">See the bundle →</span></a>
+      </div>
+
+      <!-- SEO 正文 中文 -->
+      <article class="prose" style="margin-top:36px" data-lang="zh">
+        <h2>如何把图片压缩到指定大小（如 100KB）</h2>
+        <ol>
+          <li>把图片拖入上方区域（支持一次多张）。</li>
+          <li>压缩模式选择"<strong>指定大小</strong>"。</li>
+          <li>输入目标值，例如 <code>100</code> KB。</li>
+          <li>工具会自动多次尝试，给出不超过该大小、画质尽量高的结果，点击"下载"即可。</li>
+        </ol>
+        <div class="callout">提示：很多政务网站、考试报名、证件上传都要求照片不超过某个 KB。用"指定大小"模式最省事。</div>
+
+        <h2>JPG、PNG、WebP 怎么选？</h2>
+        <table>
+          <tr><th>格式</th><th>适合场景</th><th>特点</th></tr>
+          <tr><td>JPEG</td><td>照片、风景、人像</td><td>体积小，不支持透明</td></tr>
+          <tr><td>PNG</td><td>截图、图标、需要透明背景</td><td>无损，体积偏大</td></tr>
+          <tr><td>WebP</td><td>网页图片、追求最小体积</td><td>同画质下最小，现代浏览器都支持</td></tr>
+        </table>
+
+        <h2>为什么本地压缩更安全</h2>
+        <p>轻图不会把你的图片上传到任何服务器，所有压缩都通过浏览器的 Canvas 技术在你的设备上完成。这意味着证件、合同截图、私人照片等敏感图片不会离开你的电脑，也不依赖网络速度。</p>
+
+        <h2>常见问题</h2>
+        <h3>压缩后画质明显变差怎么办？</h3>
+        <p>提高画质百分比，或改用 WebP 格式——在相同体积下 WebP 通常能保留更多细节。</p>
+        <h3>可以批量处理几十张吗？</h3>
+        <p>可以，没有数量限制。处理速度取决于你的电脑性能。</p>
+      </article>
+
+      <!-- SEO 正文 英文 -->
+      <article class="prose" style="margin-top:36px" data-lang="en">
+        <h2>How to compress an image to a target size (e.g. 100KB)</h2>
+        <ol>
+          <li>Drag your images into the area above (multiple at once is fine).</li>
+          <li>Set the mode to "<strong>Target size</strong>".</li>
+          <li>Enter your target, e.g. <code>100</code> KB.</li>
+          <li>The tool tries several times to produce the highest quality under that size — then click "Download".</li>
+        </ol>
+        <div class="callout">Tip: many government portals, exam registrations and ID uploads require photos under a certain KB. "Target size" mode is the easiest way.</div>
+
+        <h2>JPG vs PNG vs WebP — which to pick?</h2>
+        <table>
+          <tr><th>Format</th><th>Best for</th><th>Notes</th></tr>
+          <tr><td>JPEG</td><td>Photos, portraits</td><td>Small, no transparency</td></tr>
+          <tr><td>PNG</td><td>Screenshots, icons, transparency</td><td>Lossless, larger</td></tr>
+          <tr><td>WebP</td><td>Web images, smallest size</td><td>Smallest at equal quality, broadly supported</td></tr>
+        </table>
+
+        <h2>Why local compression is safer</h2>
+        <p>PicLite never uploads your images. All compression happens on your device via the browser's Canvas API, so IDs, contract screenshots and private photos never leave your computer — and it doesn't depend on your connection speed.</p>
+
+        <h2>FAQ</h2>
+        <h3>The result looks blurry — what can I do?</h3>
+        <p>Raise the quality percentage, or switch to WebP, which usually keeps more detail at the same file size.</p>
+        <h3>Can I process dozens at once?</h3>
+        <p>Yes, there's no count limit. Speed depends on your computer.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span data-year></span> 轻图 PicLite · <span data-lang="zh">免费在线图片工具</span><span data-lang="en">Free online image tools</span></div>
+      <div class="links">
+        <a href="../index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../blog/index.html"><span data-lang="zh">教程</span><span data-lang="en">Guides</span></a>
+        <a href="../support.html"><span data-lang="zh">支持我们</span><span data-lang="en">Support</span></a>
+        <a href="../privacy.html"><span data-lang="zh">隐私</span><span data-lang="en">Privacy</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  window.PAGE_META = {
+    zh: { title: "图片压缩工具 - 批量压缩、压缩到指定KB、格式转换 | 轻图 PicLite", desc: "免费在线图片压缩工具：批量压缩 JPG/PNG/WebP，可压缩到指定大小（100KB/200KB/500KB），支持画质调节、尺寸缩放与格式转换。100% 本地处理。" },
+    en: { title: "Image Compressor - Batch, Compress to Target KB, Convert | PicLite", desc: "Free online image compressor: batch compress JPG/PNG/WebP, shrink to a target size (100KB/200KB/500KB), adjust quality, resize and convert. 100% local." }
+  };
+  </script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/compressor.js"></script>
+</body>
+</html>

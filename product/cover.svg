@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f54cc"/>
+      <stop offset="1" stop-color="#2f6df6"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="660" cy="160" r="220" fill="#ffffff" opacity="0.06"/>
+  <circle cx="120" cy="840" r="260" fill="#ffffff" opacity="0.05"/>
+
+  <text x="64" y="150" fill="#cfe0ff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="600" letter-spacing="4">PICLITE · žW</text>
+
+  <text x="64" y="300" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="76" font-weight="800">QuþG</text>
+  <text x="64" y="392" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="76" font-weight="800">ŒhW</text>
+
+  <text x="64" y="470" fill="#dbe7ff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="500">‹) · < · :ø · Ò } · SEO</text>
+
+  <g transform="translate(64,560)">
+    <rect width="672" height="300" rx="20" fill="url(#card)"/>
+    <text x="40" y="76" fill="#1f54cc" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700">,D+</text>
+    <text x="40" y="132" fill="#1a1d21" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24"> 60+ uûßYïSp PDF	</text>
+    <text x="40" y="180" fill="#1a1d21" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24"> 8(þG:øåh</text>
+    <text x="40" y="228" fill="#1a1d21" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24"> Í”þG / Ò }ã!</text>
+    <text x="40" y="276" fill="#1a1d21" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24"> ‹)AÀåU</text>
+  </g>
+
+  <text x="64" y="940" fill="#cfe0ff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24">Ù · ¾¡ · Ð% · 5FV¶</text>
+</svg>

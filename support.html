@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('lang')==='en')document.documentElement.classList.add('lang-en');}catch(e){}</script>
+  <title>支持我们 / 资源包 - 轻图 PicLite</title>
+  <meta name="description" content="如果轻图帮到了你，可以请我们喝杯咖啡，或获取《网页图片优化完全指南 + 模板包》支持我们持续维护免费工具。" />
+  <link rel="canonical" href="https://piclite.pages.dev/support.html" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="logo">轻</span>轻图 PicLite</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <nav class="nav">
+        <a href="tools/image-compressor.html"><span data-lang="zh">图片压缩</span><span data-lang="en">Compress</span></a>
+        <a href="blog/index.html"><span data-lang="zh">教程</span><span data-lang="en">Guides</span></a>
+        <a href="support.html"><span data-lang="zh">支持我们</span><span data-lang="en">Support</span></a>
+        <a href="about.html"><span data-lang="zh">关于</span><span data-lang="en">About</span></a>
+        <button class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 style="text-align:center"><span data-lang="zh">支持轻图</span><span data-lang="en">Support PicLite</span></h1>
+      <p class="sub" style="text-align:center">
+        <span data-lang="zh">轻图永久免费、无强制广告、不上传你的图片。如果它帮到了你，欢迎用下面的方式支持我们持续维护。</span>
+        <span data-lang="en">PicLite is free forever, with no forced ads, and never uploads your images. If it helped you, here are ways to support our ongoing work.</span>
+      </p>
+
+      <!-- 付费数字产品 -->
+      <div class="card" style="max-width:680px;margin:24px auto;text-align:center">
+        <span class="ico" style="font-size:34px">📘</span>
+        <h3><span data-lang="zh">《网页图片优化完全指南 + 模板包》</span><span data-lang="en">The Complete Web Image Optimization Guide + Templates</span></h3>
+        <p style="margin:10px 0 16px">
+          <span data-lang="zh">系统讲解图片压缩、格式选择、响应式图片、懒加载与 SEO，附常用尺寸速查表与可复用模板。适合站长、设计师、运营与电商卖家。</span>
+          <span data-lang="en">A systematic guide to compression, format choice, responsive images, lazy loading and SEO — with a size cheat sheet and reusable templates. For site owners, designers, marketers and online sellers.</span>
+        </p>
+        <a class="btn" data-product-link href="#"><span data-lang="zh">获取资源包</span><span data-lang="en">Get the bundle</span></a>
+        <p class="affiliate-note"><span data-lang="zh">购买后即可下载，长期更新。</span><span data-lang="en">Instant download after purchase, with free updates.</span></p>
+      </div>
+
+      <!-- 打赏 -->
+      <div class="card donate-card" style="margin:24px auto">
+        <span class="ico" style="font-size:34px">☕</span>
+        <h3><span data-lang="zh">请我们喝杯咖啡</span><span data-lang="en">Buy us a coffee</span></h3>
+        <div class="qr" id="donate-qr"><span data-lang="zh">收款码占位<br/>（在 config.js 配置后显示）</span><span data-lang="en">Payment QR placeholder<br/>(shows after you set it in config.js)</span></div>
+        <p id="kofi-slot"></p>
+      </div>
+
+      <div id="affiliate-slot"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span data-year></span> 轻图 PicLite</div>
+      <div class="links">
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="tools/image-compressor.html"><span data-lang="zh">图片压缩</span><span data-lang="en">Compress</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私</span><span data-lang="en">Privacy</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  window.PAGE_META = {
+    zh: { title: "支持我们 / 资源包 - 轻图 PicLite", desc: "如果轻图帮到了你，可以请我们喝杯咖啡，或获取《网页图片优化完全指南 + 模板包》支持我们持续维护免费工具。" },
+    en: { title: "Support / Bundle - PicLite", desc: "If PicLite helped you, buy us a coffee or get The Complete Web Image Optimization Guide + Templates to support our free tools." }
+  };
+  </script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG || {};
+      var qr = document.getElementById('donate-qr');
+      if (cfg.donateImage) {
+        qr.innerHTML = '<img src="' + cfg.donateImage + '" alt="收款码 / Payment QR" style="max-width:200px" />';
+      }
+      var kofi = document.getElementById('kofi-slot');
+      if (cfg.koFiUrl) {
+        var label = (window.i18n && window.i18n.getLang() === 'en') ? 'Support on Ko-fi' : '在 Ko-fi 上支持';
+        kofi.innerHTML = '<a class="btn" href="' + cfg.koFiUrl + '" target="_blank" rel="noopener">' + label + '</a>';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>try{if(localStorage.getItem('lang')==='en')document.documentElement.classList.add('lang-en');}catch(e){}</script>
+  <title>JPG、PNG、WebP 有什么区别？该用哪种格式 | 轻图</title>
+  <meta name="description" content="一篇看懂 JPG、PNG、WebP 三种图片格式的区别与适用场景，照片、截图、网页图片分别该用哪种，附体积与画质对比。" />
+  <meta name="keywords" content="jpg和png区别,webp是什么,图片格式区别,png转jpg,jpg转webp,jpg vs png vs webp" />
+  <link rel="canonical" href="https://piclite.pages.dev/blog/jpg-png-webp-difference.html" />
+  <meta property="og:title" content="JPG、PNG、WebP 有什么区别？" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html"><span class="logo">轻</span>轻图 PicLite</a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <nav class="nav">
+        <a href="../tools/image-compressor.html"><span data-lang="zh">图片压缩</span><span data-lang="en">Compress</span></a>
+        <a href="index.html"><span data-lang="zh">教程</span><span data-lang="en">Guides</span></a>
+        <a href="../support.html"><span data-lang="zh">支持我们</span><span data-lang="en">Support</span></a>
+        <button class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- 中文 -->
+      <article class="prose" data-lang="zh">
+        <h1>JPG、PNG、WebP 有什么区别？该用哪种？</h1>
+        <p class="post-meta">图片格式科普 · 3 分钟读懂</p>
+
+        <p>同一张图，存成不同格式体积可能差好几倍。选对格式既能省空间、又能保证清晰度。这篇用大白话讲清楚三种最常见格式的区别。</p>
+
+        <h2>一句话总结</h2>
+        <ul>
+          <li><strong>JPEG（.jpg）</strong>：照片首选，体积小，但不支持透明背景。</li>
+          <li><strong>PNG</strong>：截图、图标、需要透明背景时用，无损但体积大。</li>
+          <li><strong>WebP</strong>：网页图片最佳选择，同画质下体积最小，现代浏览器都支持。</li>
+        </ul>
+
+        <h2>详细对比</h2>
+        <table>
+          <tr><th>对比项</th><th>JPEG</th><th>PNG</th><th>WebP</th></tr>
+          <tr><td>压缩方式</td><td>有损</td><td>无损</td><td>有损 / 无损</td></tr>
+          <tr><td>透明背景</td><td>不支持</td><td>支持</td><td>支持</td></tr>
+          <tr><td>典型体积</td><td>小</td><td>大</td><td>最小</td></tr>
+          <tr><td>最适合</td><td>照片、人像</td><td>截图、Logo、图标</td><td>网页所有图片</td></tr>
+        </table>
+
+        <h2>什么时候该转格式</h2>
+        <ul>
+          <li><strong>网站想加速</strong>：把 JPG/PNG 转成 WebP，通常能再省 25%~35% 体积。</li>
+          <li><strong>截图太大</strong>：PNG 截图转 JPEG 或 WebP，体积大幅下降。</li>
+          <li><strong>需要透明</strong>：别用 JPEG，保持 PNG 或 WebP。</li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>在线一键转换</h3>
+          <p>JPG ⇄ PNG ⇄ WebP，本地处理不上传，免费无限制。</p>
+          <a class="btn" href="../tools/image-compressor.html">打开转换工具 →</a>
+        </div>
+
+        <h2>常见问题</h2>
+        <h3>WebP 兼容性怎么样？</h3>
+        <p>主流浏览器（Chrome、Edge、Safari、Firefox 等）和大多数现代设备都已支持。极个别老旧环境可保留一份 JPEG 兜底。</p>
+        <h3>PNG 转 JPEG 会丢透明吗？</h3>
+        <p>会。JPEG 不支持透明，原本透明的区域会被填成白色。需要透明请选 WebP。</p>
+
+        <p><a href="../tools/image-compressor.html">→ 立即试试格式转换</a> ｜ <a href="compress-image-to-100kb.html">如何压缩到指定大小</a></p>
+      </article>
+
+      <!-- 英文 -->
+      <article class="prose" data-lang="en">
+        <h1>JPG vs PNG vs WebP: What's the Difference and Which to Use?</h1>
+        <p class="post-meta">Image format basics · 3-minute read</p>
+
+        <p>The same picture can be several times larger or smaller depending on its format. Picking the right one saves space while keeping things sharp. Here's the plain-English rundown of the three most common formats.</p>
+
+        <h2>In one line</h2>
+        <ul>
+          <li><strong>JPEG (.jpg)</strong>: best for photos, small files, but no transparency.</li>
+          <li><strong>PNG</strong>: for screenshots, icons and transparency — lossless but larger.</li>
+          <li><strong>WebP</strong>: the best choice for web images, smallest at equal quality, supported by all modern browsers.</li>
+        </ul>
+
+        <h2>Detailed comparison</h2>
+        <table>
+          <tr><th>Aspect</th><th>JPEG</th><th>PNG</th><th>WebP</th></tr>
+          <tr><td>Compression</td><td>Lossy</td><td>Lossless</td><td>Lossy / Lossless</td></tr>
+          <tr><td>Transparency</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Typical size</td><td>Small</td><td>Large</td><td>Smallest</td></tr>
+          <tr><td>Best for</td><td>Photos, portraits</td><td>Screenshots, logos, icons</td><td>All web images</td></tr>
+        </table>
+
+        <h2>When to convert</h2>
+        <ul>
+          <li><strong>Speed up a site</strong>: convert JPG/PNG to WebP to save another 25%–35%.</li>
+          <li><strong>Huge screenshots</strong>: PNG → JPEG or WebP drops the size dramatically.</li>
+          <li><strong>Need transparency</strong>: avoid JPEG; keep PNG or WebP.</li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>Convert online in one click</h3>
+          <p>JPG ⇄ PNG ⇄ WebP, processed locally, free and unlimited.</p>
+          <a class="btn" href="../tools/image-compressor.html">Open the converter →</a>
+        </div>
+
+        <h2>FAQ</h2>
+        <h3>How's WebP browser support?</h3>
+        <p>Mainstream browsers (Chrome, Edge, Safari, Firefox) and most modern devices support it. For very old environments, keep a JPEG fallback.</p>
+        <h3>Does PNG → JPEG lose transparency?</h3>
+        <p>Yes. JPEG has no transparency, so transparent areas turn white. Use WebP if you need transparency.</p>
+
+        <p><a href="../tools/image-compressor.html">→ Try format conversion</a> ｜ <a href="compress-image-to-100kb.html">How to compress to a target size</a></p>
+      </article>
+
+      <div id="affiliate-slot"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span data-year></span> 轻图 PicLite</div>
+      <div class="links"><a href="../index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a><a href="index.html"><span data-lang="zh">教程</span><span data-lang="en">Guides</span></a></div>
+    </div>
+  </footer>
+  <script>
+  window.PAGE_META = {
+    zh: { title: "JPG、PNG、WebP 有什么区别？该用哪种格式 | 轻图", desc: "一篇看懂 JPG、PNG、WebP 三种图片格式的区别与适用场景，照片、截图、网页图片分别该用哪种，附体积与画质对比。" },
+    en: { title: "JPG vs PNG vs WebP: Differences and Which to Use | PicLite", desc: "Understand the differences between JPG, PNG and WebP and when to use each for photos, screenshots and web images, with a size and quality comparison." }
+  };
+  </script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/common.js"></script>
+</body>
+</html>
