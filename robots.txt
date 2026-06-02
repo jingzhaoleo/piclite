@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://piclite.pages.dev/sitemap.xml
+Sitemap: https://piclite.liujz0430.workers.dev/sitemap.xml

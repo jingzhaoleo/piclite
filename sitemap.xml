@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://piclite.pages.dev/</loc>
+    <loc>https://piclite.liujz0430.workers.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/tools/image-compressor.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/tools/image-compressor.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/blog/index.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/blog/index.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/blog/compress-image-to-100kb.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/blog/compress-image-to-100kb.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/blog/jpg-png-webp-difference.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/blog/jpg-png-webp-difference.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/support.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/support.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/about.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/about.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://piclite.pages.dev/privacy.html</loc>
+    <loc>https://piclite.liujz0430.workers.dev/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

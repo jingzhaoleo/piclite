@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE_CONFIG = {
   // 站点上线后的正式网址（用于 SEO / 分享），部署后替换。
-  siteUrl: "https://piclite.pages.dev",
+  siteUrl: "https://piclite.liujz0430.workers.dev",
 
   // 打赏 / 收款：把下面任意一个填上就会在「支持我们」页显示。
   // 1) 收款码图片：把图片放到 assets/img/ 下，并填写相对路径，例如 "assets/img/wechat-qr.png"
