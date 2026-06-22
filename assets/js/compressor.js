@@ -73,6 +73,17 @@
     });
   }
 
+  // 读取压缩后图片的像素尺寸，用于展示"原尺寸 → 输出尺寸"
+  function blobDimensions(blob) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve({ w: img.naturalWidth, h: img.naturalHeight }); };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve({ w: 0, h: 0 }); };
+      img.src = url;
+    });
+  }
+
   function drawToCanvas(img, w, h, type) {
     var c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(w));
@@ -172,6 +183,8 @@
     renderItem(item);
     try {
       var loaded = await loadImage(item.file);
+      item.origW = loaded.img.naturalWidth;
+      item.origH = loaded.img.naturalHeight;
       var maxDim = parseInt(maxDimInput.value, 10) || 0;
       var blob;
       var mode = currentMode();
@@ -183,6 +196,9 @@
       }
       URL.revokeObjectURL(loaded.url);
       if (item.url) URL.revokeObjectURL(item.url);
+      var dim = await blobDimensions(blob);
+      item.outW = dim.w;
+      item.outH = dim.h;
       item.blob = blob;
       item.outSize = blob.size;
       item.outType = blob.type;
@@ -228,6 +244,12 @@
       inner += '<div class="sizes">' + fmtSize(item.origSize) + '<span class="arrow">→</span>'
         + fmtSize(item.outSize) + ' <span class="save">' + tr('save', { n: save }) + '</span> '
         + '<span class="tag">' + extFor(item.outType).toUpperCase() + '</span></div>';
+      if (item.outW && item.outH) {
+        var dimStr = (item.origW === item.outW && item.origH === item.outH)
+          ? item.origW + '×' + item.origH
+          : item.origW + '×' + item.origH + ' → ' + item.outW + '×' + item.outH;
+        inner += '<div class="sizes dims">' + tr('dims', { d: dimStr }) + '</div>';
+      }
       inner += '<div class="bar"><span style="width:' + Math.min(100, 100 - save) + '%"></span></div>';
     } else {
       inner += '<div class="sizes">' + fmtSize(item.origSize) + ' · ' + tr('pending') + '</div>';
